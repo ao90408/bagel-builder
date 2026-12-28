@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mr. Bleck Bagel Builder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagel Builder">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="stage"><img id="szene" src="img/szene.webp" alt="" draggable="false"><div id="stack"></div></div>
+  <header>
+    <h1>Mr. Bleck <span>Bagel Builder</span></h1>
+    <button id="undo" class="round" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4.500 12H14a5.500 5.500 0 0 1 0 11" transform="translate(0 -3)"/></svg></button>
+    <button id="reset" class="round" aria-label="Neu anfangen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/></svg></button>
+  </header>
+  <p id="title" role="status"></p>
+  <section id="panel">
+    <ul id="chips" aria-label="Belag von unten nach oben"></ul>
+    <div id="tray" aria-label="Zutaten"></div>
+    <div id="cta"><button id="original">Original belegen</button><button id="share" class="primary">Bild teilen</button></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
