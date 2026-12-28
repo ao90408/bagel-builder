@@ -219,8 +219,15 @@ async function picture() {
   x.font = '400 34px "Open Sans",system-ui,sans-serif'; x.fillText([...new Set(state.layers.map(l => ITEMS[l.t].name))].join(', '), W / 2, 190);
   return new Promise(r => c.toBlob(r, 'image/jpeg', .9));
 }
+function showPicture(blob) {
+  const d = document.createElement('dialog'), i = new Image(), b = document.createElement('button'), p = document.createElement('p');
+  i.src = URL.createObjectURL(blob); i.alt = bagelName() + ' auf einem Teller'; p.textContent = 'Bild gedrückt halten, um es zu sichern'; b.textContent = 'Schließen'; b.onclick = () => d.close();
+  d.append(i, p, b); d.onclose = () => { URL.revokeObjectURL(i.src); d.remove(); }; $('app').append(d); d.showModal();
+}
 $('share').onclick = async () => {
   try {
+    const embedded = window.self !== window.top; // In eingebetteten Seiten sind Teilen und Download gesperrt
+    if (embedded) { showPicture(await picture()); return; }
     const f = new File([await picture()], 'mein-bagel.jpg', { type: 'image/jpeg' });
     if (navigator.canShare?.({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [f], title: bagelName() }); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -232,5 +239,5 @@ $('share').onclick = async () => {
 ui(); measure(); draw();
 new ResizeObserver(() => { measure(); for (const e of els.values()) size(e); draw(); }).observe($('app'));
 Promise.all([...Object.keys(ITEMS), LID].map(loadAlpha)).catch(() => {});
-document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('contextmenu', e => { if (!e.target.closest('dialog')) e.preventDefault(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

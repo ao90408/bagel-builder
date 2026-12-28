@@ -35,3 +35,8 @@ button:disabled{opacity:.4;cursor:default}
 #stage::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#241b16 34%,#241b1600);pointer-events:none}
 #stack{position:relative;z-index:1}
 #tray span{height:2.3em;display:grid;place-items:center;text-align:center}
+dialog{margin:auto;width:min(92vw,420px);max-height:94dvh;padding:12px;border:0;border-radius:18px;background:#241b16;color:inherit;text-align:center}
+dialog::backdrop{background:#0b0705cc}
+dialog img{display:block;max-width:100%;max-height:68dvh;margin:auto;border-radius:10px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+dialog p{padding:12px 0}
+dialog button{width:100%;min-height:48px;border-radius:24px;background:#f3c866;color:#241b16;font-weight:600}
